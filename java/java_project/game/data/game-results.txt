@@ -1,0 +1,28 @@
+gameId	userId	chapterId	gameType	cleared	aborted	finalScore	correctCount	answeredCount	totalQuestionCount	stars	elapsedMillis
+27a37d18-b372-4b6a-9ba5-08e49d077c38	Java 탐험가	1	CARD_MATCH	true	false	100	2	2	2	3	3278
+5165ae87-52a4-47f1-ba34-a28fafc8f31a	Java 탐험가	2	CARD_MATCH	false	true	0	0	0	2	0	625
+13f09107-4a5f-4e78-a8f2-abe020e532dd	Java 탐험가	3	CARD_MATCH	false	true	0	0	0	2	0	641
+3ee7d39e-9439-4eb7-b860-e8513a64f5c1	Java 탐험가	4	CARD_MATCH	false	true	0	0	0	2	0	798
+c15b09ba-39d3-48be-9c7d-36654d61d853	Java 탐험가	4	CARD_MATCH	false	true	0	0	0	2	0	948
+05aef2ce-d25c-4555-9e80-b5cd680f80e5	Java 탐험가	4	CARD_MATCH	false	true	0	0	0	2	0	965
+1037571d-7687-4291-a297-38cf974e6bc0	Java 탐험가	3	CARD_MATCH	false	true	0	0	0	2	0	866
+29ae5edf-6dd6-476f-aa76-563f6b8dd162	Java 탐험가	3	CARD_MATCH	false	true	0	0	0	2	0	912
+21074dfc-c564-4b15-bcee-3fb09209db82	Java 탐험가	1	CARD_MATCH	false	true	0	0	0	2	0	975
+06d0dae2-3869-4334-80e6-4e7cc5688df1	Java 탐험가	2	CARD_MATCH	false	true	0	0	0	2	0	5172
+92a7f01c-a0a9-4254-b9d8-64556bd2a6cf	Java 탐험가	3	CARD_MATCH	false	true	0	0	0	2	0	719
+5f0abbbc-9f45-4276-831b-cadb2a723019	Java 탐험가	3	CARD_MATCH	false	true	0	0	0	2	0	933
+aa16c16f-a81c-4683-8d54-5f9dedfd2208	Java 탐험가	3	CARD_MATCH	false	true	0	0	0	2	0	617
+fa2a2a8c-ebef-4106-a506-ba8ccd81d8de	Java 탐험가	3	CARD_MATCH	false	true	0	0	0	2	0	18755
+b7c4290a-048f-4fe8-89dc-1a4535edb7c6	Java 탐험가	1	CARD_MATCH	false	true	0	0	0	2	0	1223
+20a42ca0-e9f8-4309-ad98-84fb42024a5f	Java 탐험가	1	CARD_MATCH	false	true	0	0	0	2	0	67582
+615046b2-ffb4-4b21-8669-480e9ff6a588	Java 탐험가	1	CARD_MATCH	false	true	0	0	0	2	0	11748
+a4be7f2a-7881-44df-b583-92f5fe8f9855	Java 탐험가	4	CARD_MATCH	false	true	0	0	0	2	0	1068
+a349e3f0-2673-4865-8bdb-cbe28b45d829	jiwoo	1	CARD_MATCH	true	false	90	2	2	2	3	7846
+d75b0428-0521-4375-9917-e16b21e8a5e6	jiwoo	1	CARD_MATCH	true	false	80	2	2	2	3	18384
+8dd6d4fa-8fdd-43c1-8c4a-afa34aaa2ec7	jiwoo	4	CARD_MATCH	false	true	0	0	0	2	0	1670
+8359750d-fe28-4ca1-85fc-e64b4891ded4	jiwoo	3	CARD_MATCH	false	true	0	0	0	2	0	5261
+54fd463a-c08e-459d-b15b-0cfd86f543c2	jiwoo	3	CARD_MATCH	false	true	0	0	0	8	0	813
+14092494-a6d2-455b-8e1a-ae49b96f76b5	jiwoo	3	CARD_MATCH	false	true	0	0	0	2	0	1213
+eecb6695-1b6a-4c6a-bca8-193f2a03e6a6	jiwoo	2	CARD_MATCH	false	true	0	0	0	2	0	3739
+7239bdfb-638a-42ac-86cc-7f9959b716fe	jiwoo	2	CARD_MATCH	false	true	0	0	0	2	0	2398
+aa15072b-b0a7-4960-85cf-53dc2c8c1adb	jiwoo	3	CARD_MATCH	false	true	0	0	0	2	0	25130

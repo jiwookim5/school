@@ -20,7 +20,7 @@ public class Main {
 
     // (3) readAll 메소드 - 12페이지
     void readAll(String filename) {
-        Scanner filein = openFile(filename);1
+        Scanner filein = openFile(filename);
 
         // (4) hasNext()로 파일 끝까지 읽기 - 13페이지
         Student st = null;
