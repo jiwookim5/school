@@ -31,6 +31,15 @@ Copy-Item -Recurse -Force src\main\resources\* out\
 java -cp out kr.ac.kyonggi.javaquest.JavaQuestApp
 ```
 
+macOS/Linux(zsh/bash)에서는 프로젝트 루트에서 다음을 실행합니다. (`data/` 폴더가 있는 위치에서 실행해야 `questions.txt` 등을 찾을 수 있습니다.)
+
+```bash
+mkdir -p out
+javac -encoding UTF-8 -d out -sourcepath src/main:src/main/java $(find src/main src/demo -name "*.java")
+cp -R src/main/resources/* out/
+java -cp out kr.ac.kyonggi.javaquest.JavaQuestApp
+```
+
 ### 조작
 
 - 월드맵에서 ←/→ 방향키로 스테이지를 고르고 Enter로 입장하거나, 노드를 클릭합니다.
