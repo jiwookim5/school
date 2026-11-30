@@ -1,0 +1,11 @@
+0	.	. SAMPLE 3 : ERRORS - 명세 위반 시연 (Garbage In - Meaningful Error Message Out)
+4096	.	ERR    START  1000
+4096	.	FIRST  LDA    ALPHA
+4099	illegal operation code 'XXX'	BADOPC XXX    ALPHA
+4099	illegal label 'TOOLONGLABEL' (1-6 chars, start alpha)	TOOLONGLABEL LDA ALPHA
+4099	.	       LDA    UNDEF
+4102	illegal operand 'X'A3B''	ALPHA  BYTE   X'A3B'
+4102	illegal operand 'X'01G9''	BETA   BYTE   X'01G9'
+4102	.	       LDA    FFFF
+4105	duplicate label 'FIRST'	FIRST  STA    ALPHA
+4105	.	       END    FIRST

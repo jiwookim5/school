@@ -1,0 +1,16 @@
+0	.	. SAMPLE 2 : SUM - 간단한 산술 연산 (덧셈/뺄셈)
+8192	.	SUM    START  2000
+8192	.	FIRST  LDA    ALPHA
+8195	.	       ADD    BETA
+8198	.	       STA    GAMMA
+8201	.	       LDA    ALPHA
+8204	.	       SUB    BETA
+8207	.	       STA    DELTA
+8210	.	       LDL    RETADR
+8213	.	       RSUB
+8216	.	ALPHA  WORD   5
+8219	.	BETA   WORD   3
+8222	.	GAMMA  RESW   1
+8225	.	DELTA  RESW   1
+8228	.	RETADR RESW   1
+8231	.	       END    FIRST

@@ -1,0 +1,215 @@
+^D===================================================================
+ SIC Assembler - Build & Run Session   (student: 202413087)
+ (rewritten: functions renamed to match Figure 8.11(b) table)
+===================================================================
+rm -f sicasm samples/*.int samples/*.lst samples/*.obj
+gcc -Wall -std=c11 -o sicasm src/main.c src/assembler.c src/pass1.c src/pass2.c src/statement.c src/intfile.c src/optab.c src/symtab.c
+
+################################################################
+##  SAMPLE: copy.asm
+################################################################
+----- source: samples/copy.asm -----
+. SAMPLE 1 : COPY - 표준 SIC 레코드 복사 프로그램 (Beck Fig 2.1)
+COPY   START  1000
+FIRST  STL    RETADR
+CLOOP  JSUB   RDREC
+       LDA    LENGTH
+       COMP   ZERO
+       JEQ    ENDFIL
+       JSUB   WRREC
+       J      CLOOP
+ENDFIL LDA    EOF
+       STA    BUFFER
+       LDA    THREE
+       STA    LENGTH
+       JSUB   WRREC
+       LDL    RETADR
+       RSUB
+EOF    BYTE   C'EOF'
+THREE  WORD   3
+ZERO   WORD   0
+RETADR RESW   1
+LENGTH RESW   1
+BUFFER RESB   4096
+. SUBROUTINE TO READ RECORD INTO BUFFER
+RDREC  LDX    ZERO
+       LDA    ZERO
+RLOOP  TD     INPUT
+       JEQ    RLOOP
+       RD     INPUT
+       COMP   ZERO
+       JEQ    EXIT
+       STCH   BUFFER,X
+       TIX    MAXLEN
+       JLT    RLOOP
+EXIT   STX    LENGTH
+       RSUB
+INPUT  BYTE   X'F1'
+MAXLEN WORD   4096
+. SUBROUTINE TO WRITE RECORD FROM BUFFER
+WRREC  LDX    ZERO
+WLOOP  TD     OUTPUT
+       JEQ    WLOOP
+       LDCH   BUFFER,X
+       WD     OUTPUT
+       TIX    LENGTH
+       JLT    WLOOP
+       RSUB
+OUTPUT BYTE   X'05'
+       END    FIRST
+----- run -----
+ASSEMBLY COMPLETE: samples/copy.asm
+  program=COPY  start=1000  length=107A (4218 bytes)
+  listing=samples/copy.lst
+  object =samples/copy.obj
+----- listing: samples/copy.lst -----
+LOC   OBJ    SOURCE STATEMENT
+-----------------------------------------------------------
+             . SAMPLE 1 : COPY - 표준 SIC 레코드 복사 프로그램 (Beck Fig 2.1)
+1000         COPY   START  1000
+1000  141033 FIRST  STL    RETADR
+1003  482039 CLOOP  JSUB   RDREC
+1006  001036        LDA    LENGTH
+1009  281030        COMP   ZERO
+100C  301015        JEQ    ENDFIL
+100F  482061        JSUB   WRREC
+1012  3C1003        J      CLOOP
+1015  00102A ENDFIL LDA    EOF
+1018  0C1039        STA    BUFFER
+101B  00102D        LDA    THREE
+101E  0C1036        STA    LENGTH
+1021  482061        JSUB   WRREC
+1024  081033        LDL    RETADR
+1027  4C0000        RSUB
+102A  454F46 EOF    BYTE   C'EOF'
+102D  000003 THREE  WORD   3
+1030  000000 ZERO   WORD   0
+1033         RETADR RESW   1
+1036         LENGTH RESW   1
+1039         BUFFER RESB   4096
+             . SUBROUTINE TO READ RECORD INTO BUFFER
+2039  041030 RDREC  LDX    ZERO
+203C  001030        LDA    ZERO
+203F  E0205D RLOOP  TD     INPUT
+2042  30203F        JEQ    RLOOP
+2045  D8205D        RD     INPUT
+2048  281030        COMP   ZERO
+204B  302057        JEQ    EXIT
+204E  549039        STCH   BUFFER,X
+2051  2C205E        TIX    MAXLEN
+2054  38203F        JLT    RLOOP
+2057  101036 EXIT   STX    LENGTH
+205A  4C0000        RSUB
+205D  F1     INPUT  BYTE   X'F1'
+205E  001000 MAXLEN WORD   4096
+             . SUBROUTINE TO WRITE RECORD FROM BUFFER
+2061  041030 WRREC  LDX    ZERO
+2064  E02079 WLOOP  TD     OUTPUT
+2067  302064        JEQ    WLOOP
+206A  509039        LDCH   BUFFER,X
+206D  DC2079        WD     OUTPUT
+2070  2C1036        TIX    LENGTH
+2073  382064        JLT    WLOOP
+2076  4C0000        RSUB
+2079  05     OUTPUT BYTE   X'05'
+207A                END    FIRST
+
+Object program written: samples/copy.obj
+----- object: samples/copy.obj -----
+HCOPY  00100000107A
+T0010001E1410334820390010362810303010154820613C100300102A0C103900102D
+T00101E150C10364820610810334C0000454F46000003000000
+T0020391E041030001030E0205D30203FD8205D2810303020575490392C205E38203F
+T0020571C1010364C0000F1001000041030E02079302064509039DC20792C1036
+T002073073820644C000005
+E001000
+
+################################################################
+##  SAMPLE: sum.asm
+################################################################
+----- source: samples/sum.asm -----
+. SAMPLE 2 : SUM - 간단한 산술 연산 (덧셈/뺄셈)
+SUM    START  2000
+FIRST  LDA    ALPHA
+       ADD    BETA
+       STA    GAMMA
+       LDA    ALPHA
+       SUB    BETA
+       STA    DELTA
+       LDL    RETADR
+       RSUB
+ALPHA  WORD   5
+BETA   WORD   3
+GAMMA  RESW   1
+DELTA  RESW   1
+RETADR RESW   1
+       END    FIRST
+----- run -----
+ASSEMBLY COMPLETE: samples/sum.asm
+  program=SUM  start=2000  length=0027 (39 bytes)
+  listing=samples/sum.lst
+  object =samples/sum.obj
+----- listing: samples/sum.lst -----
+LOC   OBJ    SOURCE STATEMENT
+-----------------------------------------------------------
+             . SAMPLE 2 : SUM - 간단한 산술 연산 (덧셈/뺄셈)
+2000         SUM    START  2000
+2000  002018 FIRST  LDA    ALPHA
+2003  18201B        ADD    BETA
+2006  0C201E        STA    GAMMA
+2009  002018        LDA    ALPHA
+200C  1C201B        SUB    BETA
+200F  0C2021        STA    DELTA
+2012  082024        LDL    RETADR
+2015  4C0000        RSUB
+2018  000005 ALPHA  WORD   5
+201B  000003 BETA   WORD   3
+201E         GAMMA  RESW   1
+2021         DELTA  RESW   1
+2024         RETADR RESW   1
+2027                END    FIRST
+
+Object program written: samples/sum.obj
+----- object: samples/sum.obj -----
+HSUM   002000000027
+T0020001E00201818201B0C201E0020181C201B0C20210820244C0000000005000003
+E002000
+
+################################################################
+##  SAMPLE: errors.asm
+################################################################
+----- source: samples/errors.asm -----
+. SAMPLE 3 : ERRORS - 명세 위반 시연 (Garbage In - Meaningful Error Message Out)
+ERR    START  1000
+FIRST  LDA    ALPHA
+BADOPC XXX    ALPHA
+TOOLONGLABEL LDA ALPHA
+       LDA    UNDEF
+ALPHA  BYTE   X'A3B'
+BETA   BYTE   X'01G9'
+       LDA    FFFF
+FIRST  STA    ALPHA
+       END    FIRST
+----- run -----
+ASSEMBLY COMPLETE: samples/errors.asm
+  program=ERR  start=1000  length=0009 (9 bytes)
+  listing=samples/errors.lst
+  7 error(s); see listing. object NOT generated.
+----- listing: samples/errors.lst -----
+LOC   OBJ    SOURCE STATEMENT
+-----------------------------------------------------------
+             . SAMPLE 3 : ERRORS - 명세 위반 시연 (Garbage In - Meaningful Error Message Out)
+1000         ERR    START  1000
+1000  001006 FIRST  LDA    ALPHA
+1003         BADOPC XXX    ALPHA   *** ERROR: illegal operation code 'XXX'
+1003         TOOLONGLABEL LDA ALPHA   *** ERROR: illegal label 'TOOLONGLABEL' (1-6 chars, start alpha)
+1003                LDA    UNDEF   *** ERROR: undefined symbol 'UNDEF'
+1006         ALPHA  BYTE   X'A3B'   *** ERROR: illegal operand 'X'A3B''
+1006         BETA   BYTE   X'01G9'   *** ERROR: illegal operand 'X'01G9''
+1006                LDA    FFFF   *** ERROR: undefined symbol 'FFFF'
+1009         FIRST  STA    ALPHA   *** ERROR: duplicate label 'FIRST'
+1009                END    FIRST
+
+7 error(s) detected; object program NOT generated.
+
+=========================== DONE ==================================

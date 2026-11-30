@@ -1,0 +1,20 @@
+LOC   OBJ    SOURCE STATEMENT
+-----------------------------------------------------------
+             . SAMPLE 2 : SUM - 간단한 산술 연산 (덧셈/뺄셈)
+2000         SUM    START  2000
+2000  002018 FIRST  LDA    ALPHA
+2003  18201B        ADD    BETA
+2006  0C201E        STA    GAMMA
+2009  002018        LDA    ALPHA
+200C  1C201B        SUB    BETA
+200F  0C2021        STA    DELTA
+2012  082024        LDL    RETADR
+2015  4C0000        RSUB
+2018  000005 ALPHA  WORD   5
+201B  000003 BETA   WORD   3
+201E         GAMMA  RESW   1
+2021         DELTA  RESW   1
+2024         RETADR RESW   1
+2027                END    FIRST
+
+Object program written: samples/sum.obj

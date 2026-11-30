@@ -1,0 +1,11 @@
+. SAMPLE 3 : ERRORS - 명세 위반 시연 (Garbage In - Meaningful Error Message Out)
+ERR    START  1000
+FIRST  LDA    ALPHA
+BADOPC XXX    ALPHA
+TOOLONGLABEL LDA ALPHA
+       LDA    UNDEF
+ALPHA  BYTE   X'A3B'
+BETA   BYTE   X'01G9'
+       LDA    FFFF
+FIRST  STA    ALPHA
+       END    FIRST

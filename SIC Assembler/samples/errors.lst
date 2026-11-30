@@ -1,0 +1,15 @@
+LOC   OBJ    SOURCE STATEMENT
+-----------------------------------------------------------
+             . SAMPLE 3 : ERRORS - 명세 위반 시연 (Garbage In - Meaningful Error Message Out)
+1000         ERR    START  1000
+1000  001006 FIRST  LDA    ALPHA
+1003         BADOPC XXX    ALPHA   *** ERROR: illegal operation code 'XXX'
+1003         TOOLONGLABEL LDA ALPHA   *** ERROR: illegal label 'TOOLONGLABEL' (1-6 chars, start alpha)
+1003                LDA    UNDEF   *** ERROR: undefined symbol 'UNDEF'
+1006         ALPHA  BYTE   X'A3B'   *** ERROR: illegal operand 'X'A3B''
+1006         BETA   BYTE   X'01G9'   *** ERROR: illegal operand 'X'01G9''
+1006                LDA    FFFF   *** ERROR: undefined symbol 'FFFF'
+1009         FIRST  STA    ALPHA   *** ERROR: duplicate label 'FIRST'
+1009                END    FIRST
+
+7 error(s) detected; object program NOT generated.
